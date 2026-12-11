@@ -1,0 +1,2 @@
+Ola, WTUX!
+Este arquivo foi instalado pelo gerenciador de pacotes KISS.

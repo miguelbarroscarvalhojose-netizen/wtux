@@ -11,5 +11,5 @@ OUT=${2:-"$TOP/build/wtux-initramfs.cpio.gz"}
 
 mkdir -p "$(dirname -- "$OUT")"
 cd "$ROOT"
-find . -print0 | cpio --null -o --format=newc 2>/dev/null | gzip -9 > "$OUT"
+find . -print0 | cpio --null -o --format=newc -R 0:0 2>/dev/null | gzip -9 > "$OUT"
 echo "initramfs: $OUT ($(wc -c < "$OUT") bytes)"

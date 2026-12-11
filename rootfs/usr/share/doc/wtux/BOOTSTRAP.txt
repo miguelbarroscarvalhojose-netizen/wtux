@@ -1,0 +1,44 @@
+WTUX - STAGE3 x86_64 E ESTRATEGIA DE BOOTSTRAP
+==============================================
+
+CONTEUDO DO STAGE3
+------------------
+  - Estrutura basica de diretorios (/bin, /sbin, /etc, /usr, /var...)
+  - BusyBox 1.36.1 estatico + shell ash
+  - Gerenciador KISS 5.5.28 e repositorio de exemplo /etc/kiss/repo
+  - /etc/inittab e scripts /etc/init.d/{rcS,mounts,hostname,sysctl,
+    networking,banner,rcK}
+  - Identidade WTUX (/etc/os-release, /etc/hostname, /etc/issue)
+  - Manual de instalacao em /root/INSTALL.txt
+
+O Stage3 NAO contem kernel nem bootloader. Eles sao escolha do usuario e
+sao obtidos do LiveCD (/boot/wtux-bzImage) ou compilados manualmente.
+
+ESTRATEGIA DE BOOTSTRAP (reproduzivel, sem sudo)
+-----------------------------------------------
+Problema: o Stage3 precisa permitir compilar pacotes, mas nao inclui
+toolchain para evitar dependencia circular e tamanho excessivo.
+
+Opcao A (recomendada para x86_64): bootstrap a partir do host.
+  1. No ambiente Live/host x86_64 com gcc, clone/obtenha as receitas.
+  2. Use o gcc do host para construir uma toolchain KISS (musl) dentro
+     de ~/wtux, instalando-a no Stage3 via KISS_ROOT.
+  3. Reconstrua os pacotes base com a toolchain gerada.
+  Isto evita dependencia circular: host -> toolchain -> pacotes.
+
+Opcao B: pacotes de bootstrap separados (tarballs pre-compilados).
+  Distribua gcc/binutils/make/musl como tarballs KISS (@versao-release),
+  instale com "kiss i pacote@versao-release.tar.gz" e siga a Opcao A.
+
+Opcao C (i386, fase futura): toolchain cruzada 32-bit construida no
+  proprio projeto (musl-cross), pois o host nao possui libc 32-bit.
+
+Regras:
+  - Nao criar dependencia circular (toolchain nao depende de si mesma).
+  - Registrar versoes e checksums de cada etapa.
+  - Nunca usar sudo nem alterar o sistema hospedeiro.
+
+REPRODUZIR O STAGE3
+-------------------
+  scripts/build-stage3.sh            # gera stage3/x86_64/wtux-stage3.tar.xz
+  cat stage3/x86_64/SHA256SUMS       # checksum oficial

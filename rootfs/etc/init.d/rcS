@@ -2,6 +2,13 @@
 # rcS - sequencia de inicializacao do sistema WTUX.
 export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 
+# Modo de economia de memoria (entrada "low memory" do GRUB).
+lowmem=0
+case " $(cat /proc/cmdline 2>/dev/null) " in
+    *" wtux.lowmem=1 "*) lowmem=1 ;;
+esac
+
 for script in mounts hostname sysctl networking banner; do
+    [ "$lowmem" = 1 ] && [ "$script" = networking ] && continue
     [ -x "/etc/init.d/$script" ] && "/etc/init.d/$script" start
 done

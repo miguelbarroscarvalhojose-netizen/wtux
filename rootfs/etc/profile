@@ -3,5 +3,10 @@ export PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 export PS1='wtux:\w# '
 umask 022
 
-# Repositorio local de receitas KISS (formato original preservado).
+# O BusyBox init entrega HOME=/ aos shells; root usa /root.
+[ "$(id -u)" = 0 ] && export HOME=/root
+export HOME="${HOME:-/root}"
+
+# KISS exige LOGNAME definido (POSIX) e usa KISS_PATH para achar as receitas.
+export LOGNAME="${LOGNAME:-root}"
 export KISS_PATH=/etc/kiss/repo:/var/db/kiss/repo

@@ -1,0 +1,41 @@
+WTUX - GERENCIADOR DE PACOTES KISS
+==================================
+
+Versao integrada: KISS 5.5.28 (script POSIX sh unico).
+Licenca: MIT (Copyright (c) 2019-2021 Dylan Araps).
+Fonte: https://github.com/kisslinux/kiss
+
+ARQUIVOS
+--------
+  /usr/bin/kiss                 Gerenciador (script original, sem patches)
+  /etc/kiss/repo/               Repositorio de receitas do WTUX
+  /var/db/kiss/installed/       Banco de pacotes instalados
+  /var/db/kiss/choices/         Alternativas
+  KISS_PATH=/etc/kiss/repo:/var/db/kiss/repo   (definido em /etc/profile)
+
+FORMATO DE RECEITA (preservado do KISS original)
+------------------------------------------------
+  package/
+    build        script de compilacao (recebe DESTDIR e versao)
+    checksums    SHA256 das fontes
+    depends      dependencias (opcional)
+    sources      fontes remotas, git+URL ou arquivos locais
+    version      "<versao> <release>"
+
+DEPENDENCIAS DE EXECUCAO
+------------------------
+Para operacoes basicas (version, search, list): busybox sh, tar, wget,
+sha256sum. Para compilar pacotes: cc/make/git + toolchain (ver bootstrap).
+O download usa wget do BusyBox quando curl/git nao existem.
+
+TESTE INCLUIDO
+--------------
+  wtux-hello  pacote de exemplo que instala /usr/share/wtux/hello.txt.
+  kiss b wtux-hello && kiss i wtux-hello
+
+VALIDACAO REALIZADA
+-------------------
+  kiss v  -> 5.5.28
+  kiss s wtux-hello  -> encontra a receita
+  kiss b wtux-hello  -> gera wtux-hello@1.0-1.tar.gz
+  kiss i wtux-hello  -> instala; kiss l lista "wtux-hello 1.0-1"

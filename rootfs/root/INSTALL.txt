@@ -1,0 +1,99 @@
+WTUX 0.1.0 - INSTALACAO MANUAL (estilo Gentoo)
+================================================
+
+Este LiveCD roda inteiramente em RAM. Nada e montado, formatado ou
+particionado automaticamente. Todos os comandos abaixo sao executados
+manualmente por voce. Leia antes de executar qualquer operacao destrutiva.
+
+IDENTIFICAR OS DISCOS
+---------------------
+  cat /proc/partitions
+  fdisk -l
+  blkid
+
+PARTICIONAR (exemplo: disco /dev/sda)
+-------------------------------------
+  fdisk /dev/sda
+  Crie, por exemplo:
+    - /dev/sda1  raiz Linux (ext4)
+    - /dev/sda2  swap (opcional)
+    - /dev/sda1  EFI (FAT32) se for usar UEFI
+
+FORMATAR (confira o dispositivo antes de rodar!)
+------------------------------------------------
+  mke2fs -t ext4 /dev/sda1
+  mkfs.vfat -F32 /dev/sda1        # para particao EFI/FAT32
+  # Btrfs: use mkfs.btrfs quando disponivel (veja limitacoes no README)
+
+MONTAR A RAIZ
+-------------
+  mkdir -p /mnt/wtux
+  mount /dev/sda1 /mnt/wtux
+
+OBTER E EXTRAIR O STAGE3
+------------------------
+O Stage3 acompanha a ISO em /wtux-stage3.tar.xz. Monte a midia:
+  mkdir -p /mnt/cdrom
+  mount -t iso9660 /dev/sr0 /mnt/cdrom
+  tar -xJf /mnt/cdrom/wtux-stage3.tar.xz -C /mnt/wtux
+
+PREPARAR O CHROOT
+-----------------
+  mount -t proc  proc  /mnt/wtux/proc
+  mount -t sysfs sysfs /mnt/wtux/sys
+  mount --bind /dev  /mnt/wtux/dev
+  mount --bind /run  /mnt/wtux/run
+  chroot /mnt/wtux /bin/sh
+
+CONFIGURAR O SISTEMA (dentro do chroot)
+---------------------------------------
+  echo meuhost > /etc/hostname
+  vi /etc/fstab          # declare a raiz, swap e EFI
+  passwd root           # defina uma senha de root!
+  adduser               # crie seu usuario comum
+  vi /etc/init.d/networking   # DHCP ja e o padrao
+
+KERNEL E BOOTLOADER
+-------------------
+O Stage3 NAO inclui kernel nem bootloader. Copie o kernel do LiveCD:
+  cp /mnt/cdrom/boot/wtux-bzImage /mnt/wtux/boot/vmlinuz-wtux
+Ou compile o seu proprio kernel 6.12.121 e instale em /boot.
+
+Instale o bootloader de sua escolha (GRUB, Syslinux, Limine...).
+Exemplo com GRUB (BIOS), execute FORA do chroot no ambiente Live:
+  mount --bind /dev /mnt/wtux/dev
+  mount --bind /proc /mnt/wtux/proc
+  mount --bind /sys /mnt/wtux/sys
+  chroot /mnt/wtux grub-install --target=i386-pc /dev/sda
+  chroot /mnt/wtux grub-mkconfig -o /boot/grub/grub.cfg
+
+Finalizar e reiniciar
+---------------------
+  exit
+  umount -R /mnt/wtux
+  umount /mnt/cdrom
+  reboot
+Remova a midia e ajuste a ordem de boot na BIOS/UEFI.
+
+GERENCIADOR DE PACOTES (KISS)
+-----------------------------
+  kiss v                 # versao do gerenciador
+  kiss s NOME            # procurar receita no repositorio local
+  kiss b NOME            # compilar (requer toolchain/bootstrap)
+  kiss i NOME            # instalar
+  echo $KISS_PATH        # /etc/kiss/repo:/var/db/kiss/repo
+
+BOOTSTRAP DE COMPILADOR
+-----------------------
+O Stage3 inclui o gerenciador KISS, mas nao um compilador. A estrategia
+de bootstrap (toolchain minima) esta descrita em /usr/share/doc/wtux/
+BOOTSTRAP.txt. Sem toolchain, use pacotes pre-compilados (tarballs .tar.*)
+com "kiss i".
+
+SEGURANCA
+---------
+- No LiveCD o root entra sem senha; isto e proposital.
+- No sistema instalado, defina senha de root e crie um usuario comum.
+- Nunca formate um disco sem confirmar o dispositivo com blkid/fdisk -l.
+
+WTUX - Keep it small. Understand everything. Break nothing.
