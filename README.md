@@ -77,6 +77,6 @@ Grab the latest `wtux-x86_64.iso`, `wtux-stage3.tar.xz`, and SHA-256 checksums f
 <div align="center">
   <strong>Languages / Idiomas:</strong>
   <a href="README.md">English</a> •
-  <a href="README.pt-BR.md">Português (Brasil)</a> •
+  <a href="README.pt-br.md">Português (Brasil)</a> •
   <a href="README.es.md">Español</a>
 </div>

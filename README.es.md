@@ -14,7 +14,7 @@
 
   <p>
     <a href="README.md">English</a> •
-    <a href="README.pt-BR.md">Português (Brasil)</a> •
+    <a href="README.pt-br.md">Português (Brasil)</a> •
     <strong>Español</strong>
   </p>
 
@@ -83,6 +83,6 @@ Descarga la última versión de `wtux-x86_64.iso`, `wtux-stage3.tar.xz` y las su
 <div align="center">
   <strong>Languages / Idiomas:</strong>
   <a href="README.md">English</a> •
-  <a href="README.pt-BR.md">Português (Brasil)</a> •
+  <a href="README.pt-br.md">Português (Brasil)</a> •
   <strong>Español</strong>
 </div>
