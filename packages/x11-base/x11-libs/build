@@ -1,0 +1,23 @@
+#!/bin/sh -e
+# Bibliotecas de runtime X11/fontes usadas por Xfbdev e IceWM.
+# Xfont1 nao existe no host atual; e obtida do pacote de compatibilidade.
+XDEV=${WTUX_XDEV:-/tmp/wtux-xdev}
+DEST="$1/usr/lib"
+mkdir -p "$DEST"
+
+for lib in \
+    libX11.so.6 libXau.so.6 libxcb.so.1 libXdmcp.so.6 \
+    libXext.so.6 libXrender.so.1 libXcomposite.so.1 \
+    libXdamage.so.1 libXfixes.so.3 libXpm.so.4 \
+    libXfont.so.1 libfreetype.so.6 libz.so.1 libbz2.so.1.0 \
+    libfontenc.so.1 libpng16.so.16 libbrotlidec.so.1 libbrotlicommon.so.1
+do
+    for d in /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu \
+             "$XDEV/usr/lib/x86_64-linux-gnu"
+    do
+        if [ -e "$d/$lib" ]; then
+            cp -L "$d/$lib" "$DEST/$lib"
+            break
+        fi
+    done
+done

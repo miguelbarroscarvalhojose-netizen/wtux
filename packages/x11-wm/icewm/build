@@ -1,0 +1,39 @@
+#!/bin/sh -e
+# IceWM 3.6.0 sem NLS, session management, XRandR, Xft, Xinerama e Imlib2.
+jobs=${JOBS:-$(nproc 2>/dev/null || echo 1)}
+XDEV=${WTUX_XDEV:-/tmp/wtux-xdev}
+repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+X_INC="/usr/include"
+X_LIB="/usr/lib/x86_64-linux-gnu"
+EXTRA_LIBS="-lXpm -lXext -lX11 -lxcb -lXau -lXdmcp -lz -lm"
+
+if [ -d "$XDEV/usr/lib/x86_64-linux-gnu/pkgconfig" ]; then
+    export PKG_CONFIG_PATH="$XDEV/usr/lib/x86_64-linux-gnu/pkgconfig:$XDEV/usr/share/pkgconfig"
+    X_INC="$XDEV/usr/include"
+    export CPPFLAGS="-I$XDEV/usr/include -I$XDEV/usr/include/X11 ${CPPFLAGS:-}"
+    export CFLAGS="-O2 -I$XDEV/usr/include -I$XDEV/usr/include/X11 ${CFLAGS:-}"
+    export CXXFLAGS="-O2 -I$XDEV/usr/include -I$XDEV/usr/include/X11 ${CXXFLAGS:-}"
+    export LDFLAGS="-L/usr/lib/x86_64-linux-gnu -L/lib/x86_64-linux-gnu -L$XDEV/usr/lib/x86_64-linux-gnu ${LDFLAGS:-}"
+    export LIBS="$EXTRA_LIBS ${LIBS:-}"
+fi
+
+./configure \
+    --prefix=/usr \
+    --x-includes="$X_INC" \
+    --x-libraries="$X_LIB" \
+    --disable-nls \
+    --disable-sm \
+    --disable-xrandr \
+    --disable-xfreetype \
+    --disable-xinerama \
+    --disable-fribidi \
+    --disable-imlib2 \
+    --disable-menus-fdo \
+    --disable-i18n
+
+make -j"$jobs" LIBS="$EXTRA_LIBS"
+make DESTDIR="$1" install
+
+# Sessao oficial no login root: startx abre o IceWM.
+install -Dm644 "$repo_dir/root-xinitrc" "$1/root/.xinitrc"

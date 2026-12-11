@@ -1,0 +1,14 @@
+#!/bin/sh -e
+# O tarball oficial usa um diretorio de topo "./cmatrix"; dependendo da
+# versao do KISS ele pode ou nao ser movido para cima.
+[ -d cmatrix ] && cd cmatrix
+
+# O release traz artefatos gerados com timestamps antigos/ausentes.
+# Evita autoreconf/autoheader durante o make.
+touch aclocal.m4 configure config.h.in config.h Makefile.in Makefile
+
+./configure --prefix=/usr
+make LIBS='-lncurses -ltinfo' LDFLAGS='-static'
+
+install -Dm755 cmatrix "$1/usr/bin/cmatrix"
+install -Dm644 cmatrix.1 "$1/usr/share/man/man1/cmatrix.1"

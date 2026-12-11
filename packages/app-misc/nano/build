@@ -1,0 +1,14 @@
+#!/bin/sh -e
+# nano estatico, sem slang/NLS, usando ncurses/tinfo do host.
+jobs=${JOBS:-$(nproc 2>/dev/null || echo 1)}
+
+./configure \
+    --prefix=/usr \
+    --disable-nls \
+    --without-slang \
+    --enable-utf8 \
+    LDFLAGS='-static' \
+    LIBS='-ltinfo'
+
+make -j"$jobs"
+make DESTDIR="$1" install

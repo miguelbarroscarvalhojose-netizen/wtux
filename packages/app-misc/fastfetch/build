@@ -1,0 +1,7 @@
+#!/bin/sh -e
+# WTUX fastfetch (minimal static build)
+# Source is expected to be provided locally (fastfetch.c) or replaced by upstream.
+cc=${CC:-cc}
+$cc -static -Os -s -Wall -Wextra -o fastfetch fastfetch.c
+install -Dm755 fastfetch "$1/usr/bin/fastfetch"
+install -Dm644 /dev/null "$1/etc/fastfetch/.keep" 2>/dev/null || true

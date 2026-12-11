@@ -1,0 +1,27 @@
+#!/bin/sh
+# WTUX X session (no display manager)
+[ -f /etc/profile ] && . /etc/profile
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
+
+# root window color/pattern helpers (optional)
+command -v xsetroot >/dev/null 2>&1 && xsetroot -solid '#2d1b4e' 2>/dev/null || true
+
+# IceWM e a sessao oficial do WTUX 0.3.0.
+if command -v icewm-session >/dev/null 2>&1; then
+  exec icewm-session
+fi
+
+# Fallbacks classicos, caso o IceWM nao esteja instalado.
+if command -v twm >/dev/null 2>&1; then
+  exec twm
+elif command -v dwm >/dev/null 2>&1; then
+  exec dwm
+elif command -v jwm >/dev/null 2>&1; then
+  exec jwm
+fi
+
+if command -v xmessage >/dev/null 2>&1; then
+  exec xmessage -center "WTUX 0.3.0 - X ativo. Instale icewm via KISS."
+fi
+echo "WTUX: X ativo (sem WM). Instale icewm via KISS." >&2
+while sleep 3600; do :; done

@@ -1,0 +1,16 @@
+#!/bin/sh -e
+# Receita de referencia para o kernel oficial do WTUX.
+# A configuracao versionada fica em config/kernel-x86_64.config.
+jobs=${JOBS:-$(nproc 2>/dev/null || echo 1)}
+repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if [ -f "$repo_dir/../../../config/kernel-x86_64.config" ]; then
+    cp "$repo_dir/../../../config/kernel-x86_64.config" .config
+    make olddefconfig
+else
+    make defconfig
+fi
+
+make -j"$jobs" bzImage
+install -Dm644 arch/x86/boot/bzImage "$1/boot/vmlinuz-wtux"
+install -Dm644 .config "$1/boot/config-wtux"

@@ -1,0 +1,8 @@
+#!/bin/sh -e
+DEST="$1"
+repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+install -Dm755 "$repo_dir/startx" "$DEST/usr/bin/startx"
+install -Dm755 "$repo_dir/xinit"  "$DEST/usr/bin/xinit"
+install -Dm644 "$repo_dir/xinitrc" "$DEST/etc/X11/xinit/xinitrc"
+install -Dm644 "$repo_dir/xresources" "$DEST/etc/X11/Xresources" 2>/dev/null || true

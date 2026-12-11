@@ -1,0 +1,5 @@
+#!/bin/sh
+# build - pacote de exemplo do WTUX (nao requer compilador).
+set -e
+mkdir -p "$1/usr/share/wtux"
+cp hello.txt "$1/usr/share/wtux/hello.txt"

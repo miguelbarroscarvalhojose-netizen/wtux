@@ -1,0 +1,2 @@
+# Pacote de compatibilidade: instala a glibc do host de build.
+# O WTUX ainda nao possui um bootstrap completo para recompilar a glibc.

@@ -1,0 +1,19 @@
+#!/bin/sh -e
+# Build estatico, sem PAM/wtmp/lastlog. Sem libcrypt no ambiente minimo,
+# a autenticacao por senha do servidor fica desabilitada (use chaves).
+jobs=${JOBS:-$(nproc 2>/dev/null || echo 1)}
+
+./configure \
+    --prefix=/usr \
+    --disable-harden \
+    --enable-static \
+    --disable-zlib \
+    --disable-pam \
+    --disable-wtmp \
+    --disable-lastlog
+
+export CFLAGS='-Os -DHAVE_CRYPT=0 -DDROPBEAR_SVR_PASSWORD_AUTH=0'
+make -j"$jobs"
+make DESTDIR="$1" install
+
+install -d -m 700 "$1/etc/dropbear"

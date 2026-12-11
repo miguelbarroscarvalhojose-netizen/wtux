@@ -1,0 +1,13 @@
+#!/bin/sh -e
+# htop estatico para o WTUX (sem NLS/Unicode para evitar ncursesw).
+jobs=${JOBS:-$(nproc 2>/dev/null || echo 1)}
+
+./configure \
+    --prefix=/usr \
+    --disable-nls \
+    --disable-unicode \
+    LDFLAGS='-static' \
+    LIBS='-ltinfo'
+
+make -j"$jobs"
+make DESTDIR="$1" install

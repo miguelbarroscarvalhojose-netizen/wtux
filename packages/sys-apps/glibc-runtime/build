@@ -1,0 +1,26 @@
+#!/bin/sh -e
+# Compat runtime: loader + bibliotecas base da glibc/libstdc++ do host.
+DEST="$1"
+LIBS='/usr/lib/x86_64-linux-gnu'
+LOADER=''
+
+for d in /lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu; do
+    [ -f "$d/ld-linux-x86-64.so.2" ] && LOADER="$d/ld-linux-x86-64.so.2" && break
+done
+[ -n "$LOADER" ] || { echo "loader glibc nao encontrado" >&2; exit 1; }
+
+mkdir -p "$DEST/lib" "$DEST/lib64" "$DEST/usr/lib"
+cp -L "$LOADER" "$DEST/lib/ld-linux-x86-64.so.2"
+cp -L "$LOADER" "$DEST/lib64/ld-linux-x86-64.so.2"
+
+for lib in \
+    libc.so.6 libm.so.6 libmvec.so.1 libpthread.so.0 libdl.so.2 \
+    librt.so.1 libresolv.so.2 libutil.so.1 libgcc_s.so.1 libstdc++.so.6
+do
+    for d in "$LIBS" /lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu; do
+        if [ -e "$d/$lib" ]; then
+            cp -L "$d/$lib" "$DEST/usr/lib/$lib"
+            break
+        fi
+    done
+done

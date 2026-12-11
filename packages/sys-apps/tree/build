@@ -1,0 +1,6 @@
+#!/bin/sh -e
+# GCC 15 usa C23 por padrao; tree 2.2.1 precisa de gnu99 para compilar.
+make CFLAGS='-O2 -static -std=gnu99' LDFLAGS='-static'
+
+install -Dm755 tree "$1/usr/bin/tree"
+install -Dm644 doc/tree.1 "$1/usr/share/man/man1/tree.1"

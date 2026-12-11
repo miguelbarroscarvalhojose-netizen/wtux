@@ -1,0 +1,7 @@
+#!/bin/sh -e
+cd e2fsprogs-1.47.1
+mkdir -p b && cd b
+../configure --prefix=/usr --disable-nls --disable-uuidd --disable-fsck \
+  CFLAGS='-Os -pipe -std=gnu11' LDFLAGS='-static'
+make -j"$(nproc 2>/dev/null || echo 1)"
+make DESTDIR="$1" install

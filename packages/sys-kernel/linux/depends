@@ -1,0 +1,2 @@
+# kernel sem dependencias de runtime.
+# build: gcc make bc flex bison perl libelf-dev openssl

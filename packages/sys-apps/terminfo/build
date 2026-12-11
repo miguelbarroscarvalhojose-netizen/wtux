@@ -1,0 +1,8 @@
+#!/bin/sh -e
+DEST="$1/usr/share/terminfo"
+mkdir -p "$DEST"
+
+# O banco completo e necessario: varias entradas sao symlinks para outras
+# entradas (por exemplo a/ansi43m -> ../p/pcansi-43-m). Copiar apenas alguns
+# diretorios deixa symlinks quebrados e quebra a reinstalacao do KISS.
+cp -a /usr/share/terminfo/. "$DEST/"

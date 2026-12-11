@@ -1,0 +1,34 @@
+#!/bin/sh -e
+# Xfbdev pre-compilado (KDrive/fbdev) + dados de fontes e XKB.
+# O binario vem do rootfs WTUX ou da arvore do projeto, nao do host.
+DEST="$1"
+repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+src=
+for f in "$KISS_ROOT/usr/bin/Xfbdev" \
+         "$repo_dir/../../../rootfs/usr/bin/Xfbdev" \
+         "$repo_dir/Xfbdev"
+do
+    [ -f "$f" ] && src=$f && break
+done
+[ -n "$src" ] || { echo "Xfbdev nao encontrado" >&2; exit 1; }
+
+install -Dm755 "$src" "$DEST/usr/bin/Xfbdev"
+ln -sf Xfbdev "$DEST/usr/bin/X"
+
+# Fontes de bitmap para o servidor X e para o IceWM (corefonts).
+mkdir -p "$DEST/usr/share/fonts/X11/misc"
+cp -a /usr/share/fonts/X11/misc/. "$DEST/usr/share/fonts/X11/misc/"
+
+# Mapas de teclado XKB.
+if [ -d /usr/share/X11/xkb ]; then
+    mkdir -p "$DEST/usr/share/X11"
+    cp -aL /usr/share/X11/xkb "$DEST/usr/share/X11/xkb"
+    mkdir -p "$DEST/etc/X11"
+    ln -sf ../../usr/share/X11/xkb "$DEST/etc/X11/xkb"
+elif [ -d /usr/share/xkeyboard-config-2 ]; then
+    mkdir -p "$DEST/usr/share/X11"
+    cp -aL /usr/share/xkeyboard-config-2 "$DEST/usr/share/X11/xkb"
+    mkdir -p "$DEST/etc/X11"
+    ln -sf ../../usr/share/X11/xkb "$DEST/etc/X11/xkb"
+fi
