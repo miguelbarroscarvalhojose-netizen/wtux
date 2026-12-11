@@ -1,0 +1,25 @@
+#!/bin/sh
+# Minimal xinit wrapper for WTUX (BusyBox environment).
+# Usage: xinit client -- server :0 ...
+set -eu
+client="${1:-/etc/X11/xinit/xinitrc}"
+shift || true
+if [ "${1:-}" = "--" ]; then shift; fi
+server="${1:-/usr/bin/Xorg}"; shift || true
+
+"$server" "$@" &
+xpid=$!
+# give server time
+sleep 1
+export DISPLAY="${DISPLAY:-:0}"
+if [ -x "$client" ]; then
+  "$client" &
+elif [ -f "$client" ]; then
+  sh "$client" &
+else
+  echo "xinit: client not found: $client" >&2
+fi
+cpid=$!
+wait $cpid || true
+kill "$xpid" 2>/dev/null || true
+wait "$xpid" 2>/dev/null || true

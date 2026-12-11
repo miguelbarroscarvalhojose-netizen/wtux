@@ -1,0 +1,17 @@
+WTUX 0.2.0 - Ambiente Grafico Classico (minimo)
+
+O WTUX inicia em modo texto (console). Sessao grafica e manual:
+
+  startx
+
+Componentes incluidos no base:
+- kernel com DRM/KMS + fbdev emulacao (virtio/bochs/simpledrm)
+- /usr/bin/startx e /usr/bin/xinit (wrapper minimo)
+- /etc/X11/xinit/xinitrc (sessao classica: twm + xterm)
+- receitas KISS: xorg-server, xinit, twm, xterm
+
+Servidor X incluido (best-effort): Xfbdev (TinyX) + libs minimas.
+Para um Xorg completo, use bootstrap + KISS para compilar xorg-server,
+twm/dwm e xterm/st no sistema alvo.
+
+Sem systemd. Sem display manager.

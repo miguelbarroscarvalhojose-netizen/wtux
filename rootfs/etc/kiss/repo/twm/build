@@ -1,0 +1,5 @@
+#!/bin/sh -e
+cd twm-1.0.12
+./configure --prefix=/usr
+make
+make DESTDIR="$1" install

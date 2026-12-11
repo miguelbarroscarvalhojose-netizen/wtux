@@ -1,0 +1,17 @@
+#!/bin/sh -e
+# Minimal Xorg server (KMS/DRM), no systemd, no glamor by default.
+# Requires full Xorg build deps in bootstrap chroot.
+cd xorg-server-21.1.24
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dglamor=false \
+  -Dudev=false \
+  -Dsystemd_logind=false \
+  -Dsuid_wrapper=false \
+  -Dxephyr=false \
+  -Dxnest=false \
+  -Dxvfb=true \
+  -Dxorg=true
+ninja -C build
+DESTDIR="$1" ninja -C build install

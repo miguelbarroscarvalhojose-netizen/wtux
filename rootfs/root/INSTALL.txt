@@ -1,4 +1,4 @@
-WTUX 0.1.0 - INSTALACAO MANUAL (estilo Gentoo)
+WTUX 0.2.0 - INSTALACAO MANUAL (estilo Gentoo)
 ================================================
 
 Este LiveCD roda inteiramente em RAM. Nada e montado, formatado ou
@@ -19,11 +19,16 @@ PARTICIONAR (exemplo: disco /dev/sda)
     - /dev/sda2  swap (opcional)
     - /dev/sda1  EFI (FAT32) se for usar UEFI
 
+TECLADO (LiveCD)
+----------------
+  loadkeys br-abnt2
+  loadkeys us
+
 FORMATAR (confira o dispositivo antes de rodar!)
 ------------------------------------------------
-  mke2fs -t ext4 /dev/sda1
+  mkfs.ext4 /dev/sda1
   mkfs.vfat -F32 /dev/sda1        # para particao EFI/FAT32
-  # Btrfs: use mkfs.btrfs quando disponivel (veja limitacoes no README)
+  # Btrfs: mkfs.btrfs (quando disponivel)
 
 MONTAR A RAIZ
 -------------
@@ -74,6 +79,12 @@ Finalizar e reiniciar
   umount /mnt/cdrom
   reboot
 Remova a midia e ajuste a ordem de boot na BIOS/UEFI.
+
+AMBIENTE GRAFICO (opcional)
+---------------------------
+O sistema inicia em modo texto. Para abrir X (quando instalado):
+  startx
+(O LiveCD inclui Xfbdev/startx; WM/terminal completos podem ser instalados via KISS.)
 
 GERENCIADOR DE PACOTES (KISS)
 -----------------------------

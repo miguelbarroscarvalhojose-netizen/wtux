@@ -1,0 +1,5 @@
+#!/bin/sh -e
+cd xinit-1.4.2
+./configure --prefix=/usr --with-xinitdir=/etc/X11/xinit
+make
+make DESTDIR="$1" install

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Compat wrapper: BusyBox usa loadkmap (binario) e nao loadkeys (texto).
+# Uso: loadkeys br-abnt2 | loadkeys us | loadkeys /caminho/mapa.bmap
+set -eu
+name=${1:-us}
+case "$name" in
+  *.bmap) map="$name" ;;
+  /*)     map="$name" ;;
+  *)      # aceita "br-abnt2", "br-abnt2.map", "us"
+         base=${name%.map}
+         if [ -f "/usr/share/keymaps/$base.bmap" ]; then
+           map="/usr/share/keymaps/$base.bmap"
+         elif [ -f "/usr/share/keymaps/$name" ]; then
+           map="/usr/share/keymaps/$name"
+         else
+           echo "loadkeys: mapa nao encontrado: $name (em /usr/share/keymaps)" >&2
+           exit 1
+         fi
+         ;;
+ esac
+exec loadkmap < "$map"

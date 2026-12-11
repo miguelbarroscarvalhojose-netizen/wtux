@@ -1,0 +1,40 @@
+#!/bin/sh
+# WTUX startx (minimal, no display manager)
+set -eu
+export HOME="${HOME:-/root}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/runtime-root}"
+mkdir -p "$XDG_RUNTIME_DIR" /tmp/.X11-unix
+chmod 1777 /tmp /tmp/.X11-unix 2>/dev/null || true
+
+XINITRC="${XINITRC:-$HOME/.xinitrc}"
+[ -f "$XINITRC" ] || XINITRC="/etc/X11/xinit/xinitrc"
+XSERV=""
+for x in /usr/bin/Xorg /usr/bin/X /usr/bin/Xfbdev; do
+  [ -x "$x" ] && XSERV="$x" && break
+done
+if [ -z "$XSERV" ]; then
+  echo "startx: servidor X nao encontrado (Xorg/Xfbdev)." >&2
+  echo "Instale via KISS: xorg-server + twm + xterm (apos bootstrap)." >&2
+  exit 1
+fi
+
+# TinyX/Xfbdev dinamico precisa de loader glibc; se ausente, avisa com clareza.
+if [ "$(basename "$XSERV")" = "Xfbdev" ] && [ ! -x /lib64/ld-linux-x86-64.so.2 ] && [ ! -x /lib/ld-musl-x86_64.so.1 ]; then
+  echo "startx: Xfbdev presente, mas dependencias dinamicas nao instaladas." >&2
+  echo "Use Xorg estatico/compativel ou instale libs via bootstrap/KISS." >&2
+  echo "Sessao grafica classica configurada: twm + xterm (xinitrc pronto)." >&2
+  exit 0
+fi
+
+echo "WTUX: iniciando X ($XSERV) ..."
+if [ -x /usr/bin/xinit ]; then
+  exec /usr/bin/xinit "$XINITRC" -- "$XSERV" :0 vt1 -keeptty >>/var/log/xorg.startx.log 2>&1
+fi
+"$XSERV" :0 vt1 -keeptty >>/var/log/xorg.startx.log 2>&1 &
+XPID=$!
+export DISPLAY=:0
+sleep 1
+sh "$XINITRC" &
+CPID=$!
+wait "$CPID" || true
+kill "$XPID" 2>/dev/null || true

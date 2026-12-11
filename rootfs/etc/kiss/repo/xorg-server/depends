@@ -1,0 +1,2 @@
+# build-time deps (when bootstrapped): xorgproto libX11 libXext libXfont2 libxkbfile pixman mesa libdrm
+# WTUX minimal: use prebuilt/static package or build in bootstrap chroot
