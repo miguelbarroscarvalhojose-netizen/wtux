@@ -1,0 +1,18 @@
+#!/bin/sh
+# mounts - monta pseudo-filesystems e respeita /etc/fstab.
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+mkdir -p /proc /sys /dev /dev/pts /dev/shm /run /tmp
+
+mountpoint -q /proc    || mount -t proc     proc     /proc
+mountpoint -q /sys     || mount -t sysfs    sysfs    /sys
+mountpoint -q /dev     || mount -t devtmpfs devtmpfs /dev
+mountpoint -q /dev/pts || mount -t devpts   devpts   /dev/pts
+mountpoint -q /dev/shm || mount -t tmpfs    tmpfs    /dev/shm
+mountpoint -q /run     || mount -t tmpfs    tmpfs    /run
+mountpoint -q /tmp     || mount -t tmpfs    tmpfs    /tmp
+
+[ -x /sbin/mdev ] && mdev -s 2>/dev/null
+
+# Monta o que estiver em /etc/fstab sem abortar o boot em caso de falha.
+mount -a 2>/dev/null || true

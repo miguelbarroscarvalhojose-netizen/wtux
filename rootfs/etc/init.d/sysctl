@@ -1,0 +1,5 @@
+#!/bin/sh
+# sysctl - aplica ajustes de kernel declarados em /etc/sysctl.conf.
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+[ -f /etc/sysctl.conf ] && sysctl -p /etc/sysctl.conf 2>/dev/null

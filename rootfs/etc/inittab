@@ -1,0 +1,14 @@
+# /etc/inittab - WTUX (BusyBox init)
+#
+# sysinit roda uma unica vez e o init aguarda sua conclusao antes de abrir
+# os terminais. Login root automatico no console serial (ttyS0) e no
+# console de video (tty1), sem senha, conforme o LiveCD.
+
+::sysinit:/etc/init.d/rcS
+
+ttyS0::respawn:-/bin/sh
+tty1::respawn:-/bin/sh
+
+::ctrlaltdel:/sbin/reboot
+::shutdown:/etc/init.d/rcK
+::restart:/sbin/init

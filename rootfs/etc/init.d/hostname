@@ -1,0 +1,5 @@
+#!/bin/sh
+# hostname - aplica a identidade do sistema.
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+[ -f /etc/hostname ] && hostname -F /etc/hostname

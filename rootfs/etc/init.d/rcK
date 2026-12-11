@@ -1,0 +1,6 @@
+#!/bin/sh
+# rcK - desligamento/reboot seguro.
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+sync
+umount -a -r 2>/dev/null

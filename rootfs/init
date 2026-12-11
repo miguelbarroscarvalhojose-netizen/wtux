@@ -1,21 +1,22 @@
 #!/bin/sh
-mount -t proc none /proc
-mount -t sysfs none /sys
-mount -t devtmpfs none /dev
+# WTUX initramfs stage 1
+#
+# Responsabilidade unica: preparar o ambiente minimo (pseudo-filesystems e
+# hostname) e entregar o controle ao BusyBox init, que le /etc/inittab.
+# Nao configura rede, nao faz login e nao imprime banner: isso e papel dos
+# scripts em /etc/init.d/.
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 
-hostname -F /etc/hostname
-clear
-cat << 'BANNER'
-=========================================
-          _               
-__      _| |_ _   ___  __ 
-\ \ /\ / / __| | | \ \/ / 
- \ V  V /| |_| |_| |>  <  
-  \_/\_/  \__|\__,_/_/\_\ 
-                          
-  wtux 0.1 - Linux seco no osso
-=========================================
-BANNER
+mount -t proc     proc     /proc
+mount -t sysfs    sysfs    /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm /run /tmp
+mount -t devpts devpts /dev/pts
+mount -t tmpfs  tmpfs  /dev/shm
+mount -t tmpfs  tmpfs  /run
+mount -t tmpfs  tmpfs  /tmp
 
-export PS1='[\u@wtux \W]# '
-exec setsid cttyhack /bin/sh
+[ -f /etc/hostname ] && hostname -F /etc/hostname
+
+# Entrega a PID 1 para o BusyBox init (/etc/inittab).
+exec /sbin/init

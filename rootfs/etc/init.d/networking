@@ -1,0 +1,25 @@
+#!/bin/sh
+# networking - configuracao automatica de rede via DHCP (BusyBox udhcpc).
+#
+# - lo sempre sobe.
+# - Interfaces fisicas (com /sys/class/net/<if>/device) recebem DHCP.
+# - Para desativar a rede automatica: toque /etc/networking.off.
+# - Configuracao manual continua possivel com "ip" e o script do udhcpc.
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+ip link set lo up 2>/dev/null || ifconfig lo up 2>/dev/null
+
+[ -f /etc/networking.off ] && exit 0
+
+for sysif in /sys/class/net/*; do
+    name=${sysif##*/}
+    [ "$name" = lo ] && continue
+    [ -e "$sysif/device" ] || continue
+
+    ip link set "$name" up 2>/dev/null || continue
+    echo "wtux: iniciando DHCP em $name"
+    udhcpc -b -i "$name" \
+        -p "/run/udhcpc.$name.pid" \
+        -s /usr/share/udhcpc/default.script \
+        >>/var/log/udhcpc.log 2>&1 &
+done

@@ -1,0 +1,21 @@
+#!/bin/sh
+# banner - identidade visual estilo Gentoo LiveCD (tons roxos).
+P='\033[1;35m'
+C='\033[1;36m'
+R='\033[0m'
+
+printf '%b' "$P"
+cat <<'EOF'
+ __      __ _______ _   _ 
+ \ \    / /|__   __| | | |
+  \ \  / /    | |  | | | |
+   \ \/ /     | |  | | | |
+    \  /      | |  | |_| |
+     \/       |_|   \___/
+EOF
+printf '%b' "$R"
+printf '%b WTUX 0.1 - LiveCD (RAM) - Keep it small. Understand everything. Break nothing.%b\n' "$C" "$R"
+printf ' %bArch%b   : %s\n' "$C" "$R" "$(uname -m)"
+printf ' %bKernel%b : %s\n' "$C" "$R" "$(uname -r)"
+printf ' %bHost%b   : %s\n' "$C" "$R" "$(hostname)"
+printf ' %bHint%b   : manual de instalacao em /root/INSTALL.txt\n\n' "$C" "$R"

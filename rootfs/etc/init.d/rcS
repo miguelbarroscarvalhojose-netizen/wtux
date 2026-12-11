@@ -1,0 +1,7 @@
+#!/bin/sh
+# rcS - sequencia de inicializacao do sistema WTUX.
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+for script in mounts hostname sysctl networking banner; do
+    [ -x "/etc/init.d/$script" ] && "/etc/init.d/$script" start
+done

@@ -1,4 +1,6 @@
-NAME="wtux"
-VERSION="0.1-seco"
+NAME="WTUX"
 ID=wtux
-PRETTY_NAME="wtux 0.1 (Seco no Osso)"
+VERSION="0.1.0"
+VERSION_ID="0.1.0"
+PRETTY_NAME="WTUX 0.1.0 (LiveCD)"
+HOME_URL="https://wtux.local/"

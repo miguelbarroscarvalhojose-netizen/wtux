@@ -1,0 +1,7 @@
+# /etc/profile - WTUX
+export PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+export PS1='wtux:\w# '
+umask 022
+
+# Repositorio local de receitas KISS (formato original preservado).
+export KISS_PATH=/etc/kiss/repo:/var/db/kiss/repo
