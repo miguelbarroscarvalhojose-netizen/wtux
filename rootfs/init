@@ -1,0 +1,21 @@
+#!/bin/sh
+mount -t proc none /proc
+mount -t sysfs none /sys
+mount -t devtmpfs none /dev
+
+hostname -F /etc/hostname
+clear
+cat << 'BANNER'
+=========================================
+          _               
+__      _| |_ _   ___  __ 
+\ \ /\ / / __| | | \ \/ / 
+ \ V  V /| |_| |_| |>  <  
+  \_/\_/  \__|\__,_/_/\_\ 
+                          
+  wtux 0.1 - Linux seco no osso
+=========================================
+BANNER
+
+export PS1='[\u@wtux \W]# '
+exec setsid cttyhack /bin/sh
