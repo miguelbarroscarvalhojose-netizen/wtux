@@ -1,71 +1,113 @@
-        </section>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WTUX Linux — Molten Metal &amp; LFS/Gentoo Philosophy</title>
+  <style>
+    :root {
+      --bg: #0d0b14;
+      --surface: #161224;
+      --border: #2c2347;
+      --purple: #9b5de5;
+      --purple-glow: #b983ff;
+      --text: #eae6f5;
+      --muted: #9e95b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: linear-gradient(145deg, #1a142e, #100d1c);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+    h1 { font-size: 2.6rem; color: var(--purple-glow); letter-spacing: 2px; }
+    .tagline { font-style: italic; color: var(--muted); margin-top: 0.5rem; font-size: 1.1rem; }
+    .dfsu {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(155, 93, 229, 0.15);
+      border: 1px solid var(--purple);
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--purple-glow);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+    }
+    .card h2 { color: var(--purple-glow); font-size: 1.2rem; margin-bottom: 0.7rem; }
+    ul { list-style: none; }
+    li { margin-bottom: 0.5rem; }
+    a { color: var(--purple-glow); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #211b36;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #d7baff;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WTUX LINUX</h1>
+      <p class="tagline">"WTUX arrives like molten metal, and your computer is the mold."</p>
+      <div class="dfsu">DFSU: Don't mess with things you don't understand. Don't fuck shit up.</div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Arquitetura &amp; Filosofia</h2>
+        <ul>
+          <li><strong>Base:</strong> Independente (LFS / BLFS + Gentoo-style)</li>
+          <li><strong>Init &amp; Userland:</strong> SysVinit + GNU Coreutils (Sem systemd)</li>
+          <li><strong>Pacotes:</strong> KISS adaptado + categorias estilo Gentoo</li>
+          <li><strong>Instalação:</strong> 100% manual via <code>/mnt/wtux</code></li>
+        </ul>
       </div>
 
-      <!-- Barra Lateral -->
-      <aside>
-        <div class="card" id="packages">
-          <h3>Pacotes no Repositório KISS</h3>
-          <ul class="sidebar-list">
-            <li><span class="badge">core</span> <strong>busybox 1.36.1</strong><br /><small>Userland estático e shell ash</small></li>
-            <li><span class="badge">core</span> <strong>kiss 5.6.2</strong><br /><small>Gerenciador de pacotes em POSIX sh</small></li>
-            <li><span class="badge">sys</span> <strong>e2fsprogs 1.47.1</strong><br /><small>Utilitários de sistema de arquivos ext4</small></li>
-            <li><span class="badge">cli</span> <strong>fastfetch</strong><br /><small>Informações de sistema com logo wtux</small></li>
-          </ul>
-        </div>
-
-        <div class="card" id="handbook">
-          <h3>wtux Handbook (Resumo)</h3>
-          <ol style="padding-left: 18px; font-size: 13.5px; line-height: 1.8;">
-            <li><a href="#">Boot pelo LiveCD &amp; Rede DHCP</a></li>
-            <li><a href="#">Particionamento (fdisk / mkfs.ext4)</a></li>
-            <li><a href="#">Extraindo o wtux-stage3.tar.xz</a></li>
-            <li><a href="#">Chroot, fstab e Bootloader</a></li>
-            <li><a href="#">Compilando pacotes com KISS</a></li>
-          </ol>
-        </div>
-      </aside>
-    </main>
-  </div>
-
-  <!-- Rodapé -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Sobre o wtux</h4>
-          <ul>
-            <li><a href="#filosofia">Filosofia DFSU</a></li>
-            <li><a href="#downloads">Arquitetura</a></li>
-            <li><a href="assets/wtux-logo.svg">Artwork &amp; SVG</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Downloads</h4>
-          <ul>
-            <li><a href="#downloads">x86_64 LiveCD</a></li>
-            <li><a href="#downloads">x86_64 Stage3</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Documentação</h4>
-          <ul>
-            <li><a href="#handbook">Guia de Instalação</a></li>
-            <li><a href="#packages">Receitas KISS</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Comunidade</h4>
-          <ul>
-            <li><a href="https://github.com">GitHub Oficial</a></li>
-            <li><a href="https://github.com">Relatar Bugs</a></li>
-          </ul>
-        </div>
+      <div class="card">
+        <h2>Documentação &amp; Wiki</h2>
+        <ul>
+          <li><a href="https://github.com">Wiki Oficial do WTUX</a></li>
+          <li><a href="https://github.com">Guia de Instalação Manual</a></li>
+          <li><a href="https://github.com">Gerenciador de Pacotes KISS</a></li>
+          <li><a href="https://github.com">Ambiente Gráfico (X11 &amp; IceWM)</a></li>
+        </ul>
       </div>
-      <div class="copyright">
-        © 2026 Projeto wtux • Mantido por kvoss — Inspirado na transparência do Gentoo e na simplicidade do KISS Linux.
+
+      <div class="card">
+        <h2>Downloads &amp; Código</h2>
+        <ul>
+          <li><a href="https://github.com">Releases Oficiais (ISO &amp; Stage3)</a></li>
+          <li><a href="https://github.com">Repositório GitHub</a></li>
+          <li><a href="https://github.com">Reportar Bugs / Issues</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
 
+    <footer>
+      &copy; 2026 Projeto WTUX &bull; Inspirado na transparência do Gentoo, LFS e KISS Linux.
+    </footer>
+  </div>
 </body>
 </html>
